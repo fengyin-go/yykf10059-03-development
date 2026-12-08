@@ -171,6 +171,18 @@ export async function saveRows(key: string, rows: EntryRow[]): Promise<void> {
   await persistCache()
 }
 
+/** 同步写回单个模块，供对照签收在同一轮里回写缺陷待办。 */
+export function saveRowsSync(key: string, rows: EntryRow[]): void {
+  const all = allRowsSync()
+  all[key] = rows
+  cache = all
+  if (typeof window !== 'undefined' && window.localStorage) {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(all))
+  }
+  // 同步刷新内存与 localStorage，IndexedDB 在后台补齐，刷新后仍读得到。
+  void persistCache()
+}
+
 export async function resetRows(key: string): Promise<EntryRow[]> {
   const rows = clone(SEED_ROWS[key] ?? [])
   await saveRows(key, rows)

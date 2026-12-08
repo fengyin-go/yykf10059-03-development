@@ -9,6 +9,9 @@
         <RouterLink to="/dashboard" class="nav-item nav-highlight">
           巡检看板
         </RouterLink>
+        <RouterLink to="/countersign/CS-0021" class="nav-item nav-countersign" data-testid="nav-countersign">
+          对照签收
+        </RouterLink>
         <RouterLink v-for="item in navModules" :key="item.path" :to="item.path" class="nav-item">
           {{ item.label }}
         </RouterLink>

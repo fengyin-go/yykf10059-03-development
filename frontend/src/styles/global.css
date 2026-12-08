@@ -253,3 +253,71 @@ h2 {
 }
 .status-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 10px; font-size: 12px; color: var(--muted); }
 .legend-item { background: #eef2f7; border-radius: 999px; padding: 2px 10px; }
+/* 对照签收 */
+.countersign-page { padding: 0; }
+.role-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+.role-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.role-field input { font: inherit; border: 1px solid #9eafa4; border-radius: 6px; padding: 7px 9px; min-width: 140px; }
+.role-switch { display: flex; gap: 6px; flex-wrap: wrap; }
+.role-chip { border: 1px solid var(--border); background: #fff; border-radius: 999px; padding: 6px 12px; cursor: pointer; font-size: 12px; }
+.role-chip.active { background: #173c32; color: #fff; border-color: #173c32; }
+.notice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 14px 0; }
+.notice { background: #fff; border: 1px solid var(--border); border-left: 4px solid #708c70; border-radius: 10px; padding: 12px 14px; }
+.notice-label { display: block; font-size: 12px; color: var(--muted); }
+.notice strong { display: block; font-size: 18px; margin: 3px 0; }
+.notice small { color: var(--muted); }
+.pair-board { display: flex; flex-direction: column; gap: 14px; }
+.pair-row { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.pair-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.pair-head h3 { margin: 0; }
+.pair-state { font-size: 12px; padding: 3px 10px; border-radius: 999px; }
+.pair-state.ok { background: #e4f0da; color: #2c5a2c; }
+.pair-state.blocked { background: #fce6dc; color: #8c3a1c; }
+.pair-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
+.photo-col h4 { margin: 0; font-size: 14px; }
+.col-hint { margin: 4px 0 10px; font-size: 12px; color: var(--muted); }
+.photo-list { display: flex; flex-direction: column; gap: 8px; }
+.photo-card { display: flex; gap: 10px; align-items: center; width: 100%; text-align: left; background: #f8faf7; border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; cursor: pointer; }
+.photo-card.selected { border-color: #173c32; box-shadow: 0 0 0 2px #dce9cc; background: #fff; }
+.photo-card.movable { opacity: 0.72; }
+.photo-thumb { flex: 0 0 44px; height: 44px; border-radius: 8px; background: #dce9cc; color: #173c32; font-size: 11px; display: grid; place-items: center; text-align: center; }
+.photo-thumb.order { background: #f1e3c8; color: #6a4a12; font-weight: 700; }
+.photo-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.photo-meta strong { font-family: "IBM Plex Mono", monospace; font-size: 13px; }
+.photo-meta small { color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+.photo-state { margin-left: auto; font-size: 11px; border-radius: 999px; padding: 2px 8px; background: #e6ede7; }
+.photo-state[data-state='已退回'], .photo-state[data-state='已替换'], .photo-state[data-state='已移出'] { background: #fce6dc; color: #8c3a1c; }
+.empty-line { margin: 0; font-size: 12px; color: var(--muted); }
+.same-name-warn { margin: 8px 0 0; font-size: 12px; color: #8c3a1c; background: #fdf3ee; border-radius: 6px; padding: 6px 8px; }
+.sign-panel, .work-panel, .lookup-panel, .audit-panel { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-top: 14px; }
+.sign-current { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.sign-shot span { display: block; font-size: 12px; color: var(--muted); }
+.sign-shot strong { font-family: "IBM Plex Mono", monospace; }
+.sign-arrow { color: var(--muted); }
+.pair-hint { color: #8c3a1c; font-size: 13px; }
+.sign-actions, .work-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-top: 10px; }
+.sign-conclusion { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.sign-conclusion select { font: inherit; border: 1px solid #9eafa4; border-radius: 6px; padding: 7px 9px; }
+.sign-message, .work-message { margin: 10px 0 0; font-size: 13px; color: #2c5a2c; }
+.sign-hint { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+.claim-card { margin-top: 12px; border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: #f8faf7; }
+.claim-card header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 13px; }
+.claim-card ul { margin: 8px 0 0; padding-left: 18px; font-size: 13px; }
+.lookup-result { margin-top: 10px; font-size: 13px; }
+.resolved-list { margin: 6px 0 0; padding-left: 18px; font-size: 12px; }
+.resolved-list li[data-state='已退回'], .resolved-list li[data-state='已移出'], .resolved-list li[data-state='已替换'] { color: #8c3a1c; }
+.audit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.audit-card h4 { margin: 0 0 6px; font-size: 13px; }
+.audit-card ul { margin: 0; padding-left: 16px; font-size: 12px; }
+.audit-card li { margin-bottom: 4px; }
+.error-banner { background: #fdf3ee; color: #8c3a1c; border: 1px solid #f0cbb9; border-radius: 8px; padding: 10px 12px; }
+@media (max-width: 720px) {
+  .pair-grid { grid-template-columns: 1fr; }
+}
+.ownership-panel { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-top: 14px; }
+.ownership-panel select { font: inherit; border: 1px solid #9eafa4; border-radius: 6px; padding: 7px 9px; max-width: 100%; }
+.todo-card { margin-top: 12px; border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: #f8faf7; }
+.todo-card h4 { margin: 0 0 8px; font-size: 13px; }
+.todo-card dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 12px; }
+.todo-card dt { color: var(--muted); }
+.todo-card dd { margin: 0; font-family: "IBM Plex Mono", monospace; }

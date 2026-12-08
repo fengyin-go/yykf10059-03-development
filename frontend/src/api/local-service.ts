@@ -3,6 +3,8 @@ import { allRows, listRows, resetRows, saveRows, enqueueOffline, allRowsSync } f
 import type { ActionResult, EntryRow, ModuleMeta, OverviewResult, PageResult, PatrolProgress } from '@/data/types'
 import { domainFor } from '@/domain'
 
+export { domainFor } from '@/domain'
+
 // 会写进数据的「往回走」动作
 const NEGATIVE_ACTIONS = ['撤回', '撤销', '作废', '拒绝', '驳回', '停用', '忽略', '下线', '回滚']
 

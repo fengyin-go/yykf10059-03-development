@@ -60,6 +60,15 @@
             >
               {{ action }}
             </button>
+            <button
+              v-if="meta.key === 'defect'"
+              class="link"
+              type="button"
+              :data-testid="`countersign-${row.id}`"
+              @click="openCountersign(row)"
+            >
+              办理对照
+            </button>
           </td>
         </tr>
         <tr v-if="!rows.length">
@@ -95,6 +104,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
 
 import {
   createEntry,
@@ -104,7 +114,9 @@ import {
   runAction as applyAction,
 } from '@/api/local-service'
 import type { EntryRow } from '@/data/types'
+import { ensureSheet } from '@/domain/countersign'
 
+const router = useRouter()
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)
 const rows = ref<EntryRow[]>([])
@@ -174,6 +186,17 @@ async function runAction(action: string, row: EntryRow) {
   } catch (error) {
     errorMessage.value = error instanceof Error ? error.message : '操作失败'
   }
+}
+
+// 缺陷行点「办理对照」时才补建对照单，避免渲染时写数据。
+async function openCountersign(row: EntryRow) {
+  const defectCode = String(row['登记编号'] ?? '')
+  const result = ensureSheet(defectCode, '复核员')
+  if (!result.ok || !result.sheet) {
+    errorMessage.value = result.message
+    return
+  }
+  await router.push(`/countersign/${result.sheet.id}`)
 }
 
 let requestNumber = 0
